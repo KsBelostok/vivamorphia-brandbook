@@ -30,9 +30,29 @@ const formats={
  web:{name:'Заставка сайта',detail:'На первом экране цветок крупным планом задаёт настроение. Справа остаётся главный образ, слева достаточно места для заголовка и короткого приглашения.'},
  social:{name:'Публикация',detail:'В ленте должен сразу читаться силуэт. Один цветок и короткая фраза дают заметный акцент, а свободные края помогают ничего не потерять при обрезке.'}
 };
+// Keep each possible text's height in the layout, but expose only the active copy.
+const formatCopies = new Map();
+for (const [selector, field] of [['#format-title','name'], ['#format-detail','detail']]) {
+ const original=$(selector), slot=document.createElement('div');
+ slot.className='format-slot format-slot--'+field; original.before(slot);
+ for (const [id, data] of Object.entries(formats)) {
+  const node=id==='poster'?original:original.cloneNode(false);
+  if(id!=='poster')node.removeAttribute('id');
+  node.textContent=data[field];node.dataset.copyFormat=id;slot.append(node);
+ }
+ formatCopies.set(field,[...slot.children]);
+}
+function showFormatCopy(v) {
+ for (const nodes of formatCopies.values()) for (const node of nodes) {
+  const active=node.dataset.copyFormat===v;
+  node.classList.toggle('is-current',active);
+  node.setAttribute('aria-hidden',String(!active));
+ }
+}
+showFormatCopy('poster');
 function setFormat(v){
  const f=formats[v], [key,,palette,hex]=items[n];format=v;$('#display').dataset.format=v;
- $('#format-title').textContent=f.name;$('#format-detail').textContent=f.detail;
+ showFormatCopy(v);
  $('#color-name').textContent=palette;$('#hex').textContent=hex;
  $('#format-swatch').style.setProperty('--format-color',hex);
  $('#mock-flower').src='./art-'+key+'-'+v+'.webp';

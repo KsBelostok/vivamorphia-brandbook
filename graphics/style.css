@@ -238,3 +238,21 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
  .application .manual>p{min-block-size:7.75em;font-size:1.13rem}
 }
 @media(max-width:360px){.application .manual>p{min-block-size:10.85em}}
+
+
+/* Text and the visible preview frame use the same geometry in all three modes. */
+.application .workbench{overflow-anchor:none}
+.application .format-slot{display:grid;grid-template-columns:minmax(0,1fr)}
+.application .format-slot>*{grid-area:1/1;visibility:hidden}
+.application .format-slot>.is-current{visibility:visible}
+.application .format-slot--name h3{min-block-size:0}
+.application .format-slot--detail p{
+ color:var(--muted);max-width:38ch;min-block-size:0;margin:clamp(17px,2.2vw,29px) 0 0;
+ font-size:clamp(1.13rem,1.76vw,1.49rem);line-height:1.55;
+}
+.application .display[data-format] .mock{
+ border:1px solid #f1dbc63d;border-radius:4px;
+ background:color-mix(in srgb,var(--active) 9%,#110f10);
+}
+.application .display .mock img#mock-flower{object-position:center}
+@media(max-width:760px){.application .format-slot--detail p{font-size:1.13rem}}
