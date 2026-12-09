@@ -251,8 +251,12 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
  font-size:clamp(1.13rem,1.76vw,1.49rem);line-height:1.55;
 }
 .application .display[data-format] .mock{
- border:1px solid #f1dbc63d;border-radius:4px;
- background:color-mix(in srgb,var(--active) 9%,#110f10);
+ border:1px solid transparent;border-radius:0;
+ background:transparent;
 }
 .application .display .mock img#mock-flower{object-position:center}
 @media(max-width:760px){.application .format-slot--detail p{font-size:1.13rem}}
+
+/* Only the website artwork gets a little more room; the layout stays fixed. */
+.application .display[data-format="web"] .mock{overflow:visible}
+.application .display[data-format="web"] .mock img#mock-flower{left:-3%;width:106%}
