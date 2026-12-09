@@ -222,3 +222,19 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
 .application .workbench{align-items:start}
 .application .manual,.application .display{align-self:start;margin-top:0}
 .application .display{place-items:start}
+
+/* Keep the format showcase geometry independent of the selected artwork. */
+.application .workbench{--art-slot:clamp(490px,43vw,595px)}
+.application .manual>p{font-size:clamp(1.13rem,1.76vw,1.49rem);max-width:38ch}
+.application .display{block-size:var(--art-slot);min-block-size:0;min-inline-size:0}
+.application .display[data-format] .mock{
+ display:block;width:100%;height:100%;aspect-ratio:auto;
+ border:0;border-radius:0;background:transparent;
+}
+.application .display .mock img#mock-flower{object-position:left top}
+@media(max-width:760px){
+ .application .workbench{--art-slot:clamp(340px,122vw,565px)}
+ .application .manual h3{min-block-size:2.08em}
+ .application .manual>p{min-block-size:7.75em;font-size:1.13rem}
+}
+@media(max-width:360px){.application .manual>p{min-block-size:9.3em}}

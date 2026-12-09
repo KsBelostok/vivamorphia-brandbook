@@ -26,9 +26,9 @@ const notes=[
 const $=s=>document.querySelector(s),stage=$('#stage'),tints=[...document.querySelectorAll('.tint')],fallback=$('#fallback');
 let n=0,f=0,phase=0,format='poster'; const safe=x=>(x+items.length)%items.length;
 const formats={
- poster:{name:'Витринный постер',detail:'Крупный заголовок на спокойном фоне читается издалека.'},
- web:{name:'Заставка сайта',detail:'Крупный цветок справа, свободное место для заголовка слева.'},
- social:{name:'Публикация',detail:'Один выразительный силуэт и короткая фраза.'}
+ poster:{name:'Витринный постер',detail:'В витрине постер читают на ходу. Крупный заголовок первым ловит взгляд, а цветок в выбранном оттенке добавляет глубину, не споря с текстом.'},
+ web:{name:'Заставка сайта',detail:'На первом экране цветок крупным планом задаёт настроение. Справа остаётся главный образ, слева достаточно места для заголовка и короткого приглашения.'},
+ social:{name:'Публикация',detail:'В ленте должен сразу читаться силуэт. Один цветок и короткая фраза дают заметный акцент, а свободные края помогают ничего не потерять при обрезке.'}
 };
 function setFormat(v){
  const f=formats[v], [key,,palette,hex]=items[n];format=v;$('#display').dataset.format=v;
