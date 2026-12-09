@@ -217,3 +217,8 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
  .application .manual h3{font-size:clamp(2rem,7.6vw,2.8rem)}
  .application .manual>p{font-size:1.07rem}
 }
+
+/* The mockup and the format controls start on the same horizontal line. */
+.application .workbench{align-items:start}
+.application .manual,.application .display{align-self:start;margin-top:0}
+.application .display{place-items:start}
