@@ -119,3 +119,28 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
 }
 
 .mast-home{display:block;flex-shrink:0}.to-storefront{color:var(--paper)}
+/* Format selector: use the space alongside the mockup, not just its top corner. */
+.application .workbench{
+ grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+ align-items:center;
+ gap:clamp(20px,4vw,60px);
+ padding-block:clamp(23px,3.8vw,52px);
+}
+.application .manual{padding-top:0;width:100%;max-width:570px}
+.application .tabs{gap:9px;margin-bottom:clamp(18px,2.4vw,32px)}
+.application .tabs button{
+ min-height:49px;
+ padding:9px clamp(13px,1.5vw,25px);
+ font-size:clamp(1rem,1.35vw,1.18rem);
+}
+.application .manual h3{font-size:clamp(2rem,4vw,3.5rem);line-height:1.04}
+.application .manual>p{font-size:clamp(1.05rem,1.48vw,1.32rem);line-height:1.55;max-width:43ch;margin:16px 0 0}
+.application .pigment{margin-top:22px;font-size:clamp(1rem,1.35vw,1.19rem);gap:12px}
+.application .pigment i{width:21px;height:21px;flex-shrink:0}
+.application .display{place-items:center start}
+@media(min-width:1240px){.application .manual{padding-left:clamp(12px,2.2vw,34px)}}
+@media(max-width:760px){
+ .application .workbench{grid-template-columns:1fr;gap:26px}
+ .application .tabs{column-gap:7px;row-gap:7px}
+ .application .tabs button{padding-inline:clamp(10px,2.25vw,17px)}
+}
